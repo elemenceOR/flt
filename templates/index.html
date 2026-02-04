@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Price Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Discover the Skies</h1>
+            <p class="hero-subtitle">Track and compare flight prices from around the world</p>
+            <a href="#search" class="hero-button">Explore Flights</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>↓</span>
+        </div>
+    </section>
+
+    <div class="container" id="search">
+        <main>
+            <!-- Search Card Section -->
+            <section class="search-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        ✈️ Flight Price Tracker
+                    </h2>
+                    <p class="card-subtitle">Find the best flight prices</p>
+                </div>
+                
+                <form id="searchFlightsForm" class="search-form">
+                    <div class="form-grid" style="position: relative;">
+                        <div class="form-group">
+                            <label for="searchOrigin" class="form-label">Departure</label>
+                            <input type="text" 
+                                   id="searchOrigin"
+                                   name="origin" 
+                                   placeholder="JFK" 
+                                   maxlength="3" 
+                                   pattern="[A-Za-z]{3}" 
+                                   style="text-transform: uppercase;" 
+                                   required
+                                   aria-label="Departure airport code"
+                                   class="form-input">
+                        </div>
+                        
+                        <button type="button" class="swap-btn" onclick="swapAirports()" title="Swap airports" aria-label="Swap departure and arrival airports">
+                            ⇄
+                        </button>
+
+                        <div class="form-group">
+                            <label for="searchDestination" class="form-label">Arrival</label>
+                            <input type="text" 
+                                   id="searchDestination"
+                                   name="destination" 
+                                   placeholder="LHR" 
+                                   maxlength="3" 
+                                   pattern="[A-Za-z]{3}" 
+                                   style="text-transform: uppercase;" 
+                                   required
+                                   aria-label="Arrival airport code"
+                                   class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="searchDate" class="form-label">Date</label>
+                            <input type="date" 
+                                   id="searchDate"
+                                   name="departure_date" 
+                                   required
+                                   aria-label="Departure date"
+                                   class="form-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="searchAdults" class="form-label">Passengers</label>
+                            <input type="number" 
+                                   id="searchAdults"
+                                   name="adults" 
+                                   value="1" 
+                                   min="1" 
+                                   max="9" 
+                                   required
+                                   aria-label="Number of passengers"
+                                   class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="clear-btn" onclick="clearForm()" title="Clear all fields">
+                            Clear Form
+                        </button>
+                        <button type="submit" class="search-button">
+                            Search Flights
+                        </button>
+                    </div>
+                </form>
+
+                <div id="sortFilterOptions" class="controls-bar" style="display: none;">
+                    <div class="control-group">
+                        <label for="sortBy">Sort by:</label>
+                        <select id="sortBy" class="control-select">
+                            <option value="price">Best Price</option>
+                            <option value="duration">Shortest Duration</option>
+                            <option value="stops">Fewest Stops</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="filterStops">Filter:</label>
+                        <select id="filterStops" class="control-select">
+                            <option value="all">All Flights</option>
+                            <option value="0">Direct Only</option>
+                            <option value="1">Max 1 Stop</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="currencySelect">Currency:</label>
+                        <select id="currencySelect" class="control-select">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="JPY">JPY (¥)</option>
+                            <option value="AUD">AUD (A$)</option>
+                            <option value="CAD">CAD (C$)</option>
+                            <option value="CHF">CHF (Fr)</option>
+                            <option value="CNY">CNY (¥)</option>
+                            <option value="INR">INR (₹)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="searchResults" class="search-results"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <p class="loading-text">Searching flights...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
