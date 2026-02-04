@@ -13,8 +13,8 @@ CORS(app)
 
 DATABASE = 'flight_prices.db'
 
-AMADEUS_API_KEY = os.environ.get('AMADEUS_API_KEY', 'UC8e351YCqoYUXoOV4Ax3ACX7970EuQp')
-AMADEUS_API_SECRET = os.environ.get('AMADEUS_API_SECRET', 'CxfJiLrD7nNyxFtD')
+AMADEUS_API_KEY = os.environ.get('AMADEUS_API_KEY', '')
+AMADEUS_API_SECRET = os.environ.get('AMADEUS_API_SECRET', '')
 AMADEUS_TOKEN = None
 AMADEUS_TOKEN_EXPIRY = None
 
